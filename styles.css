@@ -1,0 +1,133 @@
+:root {
+  color: #26261e;
+  background: #f5f2e9;
+  font-family: system-ui, sans-serif;
+  --accent: #a33221;
+  --rule: #bdb6a4;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.shell {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+  padding-bottom: 2.5rem;
+}
+
+.masthead {
+  min-height: 5.75rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  text-decoration: none;
+}
+
+.wordmark span,
+h1 span { color: var(--accent); }
+
+.text-link {
+  font-size: .95rem;
+  font-weight: 650;
+  text-underline-offset: .25em;
+}
+
+.text-link:hover,
+.profile:hover { color: var(--accent); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(2.8rem, 7.7vw, 6.8rem) / .94 Georgia, serif;
+  letter-spacing: -.075em;
+}
+
+.intro p {
+  margin: 1.75rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.55;
+  color: #525044;
+}
+
+.art {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 47% 48%, #37423d, #1d2523 76%);
+}
+
+.orbit, .planet, .moon, .star { position: absolute; }
+
+.orbit {
+  border: 1px solid #b8c2a0;
+  border-radius: 50%;
+  transform: rotate(-32deg);
+}
+
+.orbit-outer { inset: 21% 6%; }
+.orbit-inner { inset: 30% 14%; }
+
+.planet {
+  inset: 25% 31% 31% 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #f0c07b, #d57652 52%, #8a362c 92%);
+}
+
+.moon {
+  inset: 60% 20% 27% 67%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #f7edce, #9a9e82 85%);
+}
+
+.star {
+  top: 11%;
+  right: 16%;
+  color: #fff2c7;
+  font-size: clamp(1rem, 3vw, 2rem);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.35rem;
+  border-block: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.profile strong { font: 400 clamp(1.4rem, 3vw, 2rem) Georgia, serif; }
+.profile small { display: block; margin-top: .35rem; color: #525044; }
+.arrow { font-size: 1.6rem; }
+
+.missing { padding-block: 5rem; }
+.missing p { margin-top: 2rem; }
+
+@media (max-width: 44rem) {
+  .shell { width: calc(100% - 2.5rem); }
+  .masthead { min-height: 4.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .art { inline-size: min(100%, 25rem); }
+  h1 { font-size: clamp(2.65rem, 10vw, 4.8rem); }
+}
